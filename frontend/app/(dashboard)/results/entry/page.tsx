@@ -25,6 +25,7 @@ import { useAuth } from "@/providers/AuthProvider";
 import { useAcademicYear } from "@/providers/AcademicYearProvider";
 import { settingsService } from "@/services/settings.service";
 import type { Student, Subject, Sequence, Term, AcademicSession, Class, Result, Assignment } from "@/types";
+import { getFullName } from "@/lib/utils";
 import { Save, Send, ClipboardPen, Users, BookOpen } from "lucide-react";
 
 export default function ResultEntryPage() {
@@ -132,7 +133,9 @@ export default function ResultEntryPage() {
       enrollmentService.getActiveEnrollmentsByClass(selectedClass, selectedSession).then((enrollments) => {
         const studentIds = enrollments.map((e) => e.studentId);
         studentService.getStudents().then((all) => {
-          setStudents(all.filter((s) => studentIds.includes(s.id)));
+          const filtered = all.filter((s) => studentIds.includes(s.id));
+          filtered.sort((a, b) => getFullName(a.firstName, a.lastName).localeCompare(getFullName(b.firstName, b.lastName)));
+          setStudents(filtered);
         });
       });
     }
@@ -314,7 +317,7 @@ export default function ResultEntryPage() {
                           <span className="text-accent font-semibold text-sm">{student.firstName[0]}{student.lastName[0]}</span>
                         </div>
                         <div className="min-w-0">
-                          <p className="text-sm font-medium text-primary truncate">{student.firstName} {student.lastName}</p>
+                          <p className="text-sm font-medium text-primary">{student.firstName} {student.lastName}</p>
                           <p className="text-xs text-gray-400">{student.studentNumber}</p>
                         </div>
                       </div>

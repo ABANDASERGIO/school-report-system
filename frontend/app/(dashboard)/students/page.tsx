@@ -7,7 +7,6 @@ import { classService } from "@/services/class.service";
 import { useAcademicYear } from "@/providers/AcademicYearProvider";
 import { Card, CardHeader, CardContent } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
-import { Badge } from "@/components/ui/Badge";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -49,6 +48,7 @@ export default function StudentsPage() {
         const allStudents = await studentService.getStudents();
         data = allStudents.filter((s) => studentIds.includes(s.id));
       }
+      data.sort((a, b) => getFullName(a.firstName, a.lastName).localeCompare(getFullName(b.firstName, b.lastName)));
       setStudents(data);
     } catch (error) {
       console.error("Failed to load students:", error);
@@ -206,13 +206,11 @@ export default function StudentsPage() {
 
                 {/* Info */}
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2">
-                    <h3 className="text-sm font-semibold text-primary truncate">
+                  <div className="space-y-0.5">
+                    <h3 className="text-sm font-semibold text-primary">
                       {getFullName(student.firstName, student.lastName)}
                     </h3>
-                    <Badge variant="info" size="sm">
-                      {student.studentNumber}
-                    </Badge>
+                    <p className="text-xs text-gray-400">{student.studentNumber}</p>
                   </div>
                   <div className="flex items-center gap-3 mt-1 text-xs text-gray-400">
                     <span className="flex items-center gap-1">
