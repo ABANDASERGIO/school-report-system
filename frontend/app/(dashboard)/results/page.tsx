@@ -159,6 +159,11 @@ export default function ResultsPage() {
       if (!isProprietor && teacherSubjectIds) {
         filtered = filtered.filter((r) => teacherSubjectIds.includes(r.subjectId));
       }
+      filtered.sort((a, b) => {
+        const nameA = a.student?.firstName ? `${a.student.firstName} ${a.student.lastName}` : '';
+        const nameB = b.student?.firstName ? `${b.student.firstName} ${b.student.lastName}` : '';
+        return nameA.localeCompare(nameB);
+      });
       setResults(filtered);
     };
     fetchResults();
@@ -242,7 +247,7 @@ export default function ResultsPage() {
                   <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center">
                     <span className="text-accent font-semibold text-sm">{getStudentInitials(r)}</span>
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-sm font-medium text-primary">{getStudentDisplay(r)}</p>
                     <p className="text-xs text-gray-500">{getSubjectName(r.subjectId)}</p>
                   </div>

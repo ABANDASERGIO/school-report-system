@@ -80,6 +80,7 @@ export default function ReportsPage() {
       setIsGenerating(true);
       try {
         const data = await reportCardService.generateBulkReportCards(reportType, selectedClassId, selectedSessionId);
+        data.sort((a, b) => a.studentName.localeCompare(b.studentName));
         setBulkReports(data);
         showToast({ type: "success", title: "Generation Complete", message: `Generated ${data.length} report cards.` });
       } catch {
@@ -212,7 +213,7 @@ export default function ReportsPage() {
                           <User className="h-4 w-4 text-gray-500" />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className="text-sm font-medium text-primary truncate">{s.firstName} {s.lastName}</p>
+                          <p className="text-sm font-medium text-primary">{s.firstName} {s.lastName}</p>
                           <p className="text-xs text-gray-400">{s.studentNumber}</p>
                         </div>
                         {selectedStudentId === s.id && <div className="w-2 h-2 rounded-full bg-accent" />}
@@ -275,7 +276,7 @@ export default function ReportsPage() {
                   <User className="h-4 w-4 text-accent" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-semibold text-primary truncate">{report.studentName}</p>
+                  <p className="text-sm font-semibold text-primary">{report.studentName}</p>
                   <p className="text-xs text-gray-400 truncate">{report.studentNumber} | {report.studentClass}</p>
                 </div>
                 <div className="text-right shrink-0">

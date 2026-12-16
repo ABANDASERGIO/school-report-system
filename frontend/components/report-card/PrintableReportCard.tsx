@@ -9,7 +9,7 @@ function InfoItem({ label, value }: { label: string; value: string }) {
   return (
     <div>
       <p className="text-[9px] sm:text-[10px] text-gray-400 uppercase tracking-wide">{label}</p>
-      <p className="text-[11px] sm:text-sm font-semibold text-gray-800 truncate">{value}</p>
+      <p className="text-[11px] sm:text-sm font-semibold text-gray-800">{value}</p>
     </div>
   );
 }
