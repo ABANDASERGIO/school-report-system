@@ -25,6 +25,7 @@ export default function NewStudentPage() {
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
+    studentNumber: "",
     dateOfBirth: "",
     placeOfBirth: "",
     gender: "",
@@ -114,6 +115,7 @@ export default function NewStudentPage() {
       const student = await studentService.createStudent({
         firstName: formData.firstName,
         lastName: formData.lastName,
+        studentNumber: formData.studentNumber,
         dateOfBirth: formData.dateOfBirth,
         placeOfBirth: formData.placeOfBirth,
         gender: formData.gender,
@@ -153,7 +155,7 @@ export default function NewStudentPage() {
       showToast({
         type: "error",
         title: "Failed to Register",
-        message: "An error occurred. Please try again.",
+        message: error instanceof Error ? error.message : "An error occurred. Please try again.",
       });
     } finally {
       setIsLoading(false);
@@ -197,6 +199,14 @@ export default function NewStudentPage() {
                 required
               />
             </div>
+
+            <Input
+              label="Student Number (optional)"
+              placeholder="Enter a number or code"
+              value={formData.studentNumber}
+              maxLength={100}
+              onChange={(e) => handleChange("studentNumber", e.target.value)}
+            />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Input

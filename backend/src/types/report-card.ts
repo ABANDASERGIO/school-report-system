@@ -33,7 +33,7 @@ export interface ReportCardData {
   schoolLogo: string;
   studentId: string;
   studentName: string;
-  studentNumber: string;
+  studentNumber: string | null;
   studentClass: string;
   studentGender: string;
   studentPhotoUrl: string;

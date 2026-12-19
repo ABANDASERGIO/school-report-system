@@ -15,7 +15,7 @@ export interface StudentResponse {
   phone: string;
   parentName: string;
   parentPhone: string;
-  studentNumber: string;
+  studentNumber: string | null;
   photoUrl: string;
   photoPublicId: string;
   createdAt: string;
@@ -42,29 +42,6 @@ function toStudentResponse(student: Student): StudentResponse {
   };
 }
 
-/**
- * Generate the next student number in a given year. Format: STU-YYYY-NNNN
- * where NNNN is the next 4-digit counter within that calendar year.
- * Falls back to 0001 if no students exist for the year.
- */
-async function generateStudentNumber(year: number, tx: Prisma.TransactionClient | typeof prisma = prisma): Promise<string> {
-  const prefix = `STU-${year}-`;
-  // Find the highest existing number for this year. Use a count + filter
-  // because the format is fixed-width.
-  const last = await tx.student.findFirst({
-    where: { studentNumber: { startsWith: prefix } },
-    orderBy: { studentNumber: 'desc' },
-    select: { studentNumber: true },
-  });
-  let nextSeq = 1;
-  if (last) {
-    const tail = last.studentNumber.slice(prefix.length);
-    const parsed = parseInt(tail, 10);
-    if (!isNaN(parsed)) nextSeq = parsed + 1;
-  }
-  return `${prefix}${String(nextSeq).padStart(4, '0')}`;
-}
-
 export const studentService = {
   /**
    * List all students, ordered by name.
@@ -88,33 +65,31 @@ export const studentService = {
   },
 
   /**
-   * Create a new student. Auto-generates a unique student number scoped
-   * to the current calendar year. If `enrollment` is provided, also
+   * Create a new student. Student numbers are optional and user-provided.
+   * If `enrollment` is provided, also
    * creates an ACTIVE enrollment in a single transaction.
    */
   async createStudent(input: CreateStudentInput): Promise<StudentResponse> {
-    const year = new Date().getFullYear();
-    const result = await prisma.$transaction(async (tx) => {
-      const studentNumber = await generateStudentNumber(year, tx);
+    try {
+      const result = await prisma.$transaction(async (tx) => {
+        const student = await tx.student.create({
+          data: {
+            firstName: input.firstName,
+            lastName: input.lastName,
+            dateOfBirth: input.dateOfBirth ? new Date(input.dateOfBirth) : new Date('1970-01-01'),
+            placeOfBirth: input.placeOfBirth || 'Unknown',
+            gender: input.gender,
+            address: input.address || null,
+            phone: input.phone || null,
+            parentName: input.parentName || null,
+            parentPhone: input.parentPhone || null,
+            photoUrl: input.photoUrl || null,
+            photoPublicId: input.photoPublicId || null,
+            studentNumber: input.studentNumber?.trim() || null,
+          },
+        });
 
-      const student = await tx.student.create({
-        data: {
-          firstName: input.firstName,
-          lastName: input.lastName,
-          dateOfBirth: input.dateOfBirth ? new Date(input.dateOfBirth) : new Date('1970-01-01'),
-          placeOfBirth: input.placeOfBirth || 'Unknown',
-          gender: input.gender,
-          address: input.address || null,
-          phone: input.phone || null,
-          parentName: input.parentName || null,
-          parentPhone: input.parentPhone || null,
-          photoUrl: input.photoUrl || null,
-          photoPublicId: input.photoPublicId || null,
-          studentNumber,
-        },
-      });
-
-      if (input.enrollment) {
+        if (input.enrollment) {
         // Validate the foreign keys before inserting
         const [cls, session] = await Promise.all([
           tx.class.findUnique({ where: { id: input.enrollment.classId } }),
@@ -151,16 +126,22 @@ export const studentService = {
             status: 'ACTIVE',
           },
         });
+        }
+
+        return student;
+      });
+
+      return toStudentResponse(result);
+    } catch (error) {
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
+        throw new ApiErrorClass(409, 'This student number is already in use', 'DuplicateStudentNumber');
       }
-
-      return student;
-    });
-
-    return toStudentResponse(result);
+      throw error;
+    }
   },
 
   /**
-   * Update a student's profile. The student number is immutable.
+    * Update a student's profile and optional user-provided student number.
    */
   async updateStudent(id: string, input: UpdateStudentInput): Promise<StudentResponse> {
     const existing = await prisma.student.findUnique({ where: { id } });
@@ -182,6 +163,7 @@ export const studentService = {
     const data: Prisma.StudentUpdateInput = {};
     if (input.firstName !== undefined) data.firstName = input.firstName;
     if (input.lastName !== undefined) data.lastName = input.lastName;
+    if (input.studentNumber !== undefined) data.studentNumber = input.studentNumber?.trim() || null;
     if (input.dateOfBirth !== undefined && input.dateOfBirth !== '') {
       data.dateOfBirth = new Date(input.dateOfBirth);
     }
@@ -193,8 +175,6 @@ export const studentService = {
     if (input.parentPhone !== undefined) data.parentPhone = input.parentPhone || null;
     if (input.photoUrl !== undefined) data.photoUrl = input.photoUrl || null;
     if (input.photoPublicId !== undefined) data.photoPublicId = input.photoPublicId || null;
-    // studentNumber is intentionally not updatable here; it is immutable.
-
     try {
       const updated = await prisma.student.update({ where: { id }, data });
 
@@ -212,6 +192,9 @@ export const studentService = {
     } catch (error) {
       if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2025') {
         throw new ApiErrorClass(404, 'Student not found', 'StudentNotFound');
+      }
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
+        throw new ApiErrorClass(409, 'This student number is already in use', 'DuplicateStudentNumber');
       }
       throw error;
     }

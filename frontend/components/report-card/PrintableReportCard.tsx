@@ -189,7 +189,7 @@ export function PrintableReportCard({ data, onBack }: { data: ReportCardData; on
             </div>
             <div className="flex-1 grid grid-cols-2 sm:grid-cols-3 gap-x-4 sm:gap-x-6 gap-y-1.5 text-[11px] sm:text-sm">
               <InfoItem label="Student Name" value={data.studentName} />
-              <InfoItem label="Student Number" value={data.studentNumber} />
+              <InfoItem label="Student Number" value={data.studentNumber || "Not assigned"} />
               <InfoItem label="Class" value={data.studentClass} />
               <InfoItem label="Gender" value={data.studentGender} />
               <InfoItem label="Attendance" value={`${data.attendance} / ${data.totalDays} days`} />

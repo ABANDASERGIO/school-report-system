@@ -19,7 +19,7 @@ export interface EnrollmentResponse {
     id: string;
     firstName: string;
     lastName: string;
-    studentNumber: string;
+    studentNumber: string | null;
   };
   class?: {
     id: string;
@@ -33,7 +33,7 @@ export interface EnrollmentResponse {
 }
 
 type EnrollmentWithRelations = Enrollment & {
-  student?: { id: string; firstName: string; lastName: string; studentNumber: string } | null;
+  student?: { id: string; firstName: string; lastName: string; studentNumber: string | null } | null;
   class?: { id: string; name: string; code: string } | null;
   session?: { id: string; name: string } | null;
 };

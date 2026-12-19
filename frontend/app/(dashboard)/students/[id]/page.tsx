@@ -33,6 +33,7 @@ export default function StudentDetailPage() {
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
+    studentNumber: "",
     dateOfBirth: "",
     placeOfBirth: "",
     gender: "",
@@ -66,6 +67,7 @@ export default function StudentDetailPage() {
         setFormData({
           firstName: studentData.firstName,
           lastName: studentData.lastName,
+          studentNumber: studentData.studentNumber ?? "",
           dateOfBirth: studentData.dateOfBirth,
           placeOfBirth: (studentData as any).placeOfBirth || "",
           gender: studentData.gender,
@@ -96,7 +98,11 @@ export default function StudentDetailPage() {
       setIsEditing(false);
       loadData();
     } catch (error) {
-      showToast({ type: "error", title: "Failed to update student" });
+      showToast({
+        type: "error",
+        title: "Failed to update student",
+        message: error instanceof Error ? error.message : "Please try again.",
+      });
     } finally {
       setIsSaving(false);
     }
@@ -193,7 +199,7 @@ export default function StudentDetailPage() {
       <Card>
         <CardHeader
           title={`${student.firstName} ${student.lastName}`}
-          description={`Student #${student.studentNumber}`}
+          description={student.studentNumber ? `Student #${student.studentNumber}` : "Student number not assigned"}
           action={
             <div className="flex gap-2">
               {!isEditing ? (
@@ -202,7 +208,7 @@ export default function StudentDetailPage() {
                 </Button>
               ) : (
                 <>
-                  <Button variant="secondary" size="sm" onClick={() => { setIsEditing(false); setFormData({ firstName: student.firstName, lastName: student.lastName, dateOfBirth: student.dateOfBirth, placeOfBirth: (student as any).placeOfBirth || "", gender: student.gender, address: student.address, phone: student.phone, parentName: student.parentName, parentPhone: student.parentPhone, photoUrl: student.photoUrl || "", photoPublicId: student.photoPublicId || "" }); setPhotoPreview(student.photoUrl || ""); }}>
+                  <Button variant="secondary" size="sm" onClick={() => { setIsEditing(false); setFormData({ firstName: student.firstName, lastName: student.lastName, studentNumber: student.studentNumber ?? "", dateOfBirth: student.dateOfBirth, placeOfBirth: (student as any).placeOfBirth || "", gender: student.gender, address: student.address, phone: student.phone, parentName: student.parentName, parentPhone: student.parentPhone, photoUrl: student.photoUrl || "", photoPublicId: student.photoPublicId || "" }); setPhotoPreview(student.photoUrl || ""); }}>
                     Cancel
                   </Button>
                   <Button variant="primary" size="sm" isLoading={isSaving} leftIcon={<Save className="h-4 w-4" />} onClick={handleSave}>
@@ -255,6 +261,7 @@ export default function StudentDetailPage() {
                 <>
                   <Input label="First Name" value={formData.firstName} onChange={(e) => setFormData({ ...formData, firstName: e.target.value })} />
                   <Input label="Last Name" value={formData.lastName} onChange={(e) => setFormData({ ...formData, lastName: e.target.value })} />
+                  <Input label="Student Number (optional)" placeholder="Enter a number or code" maxLength={100} value={formData.studentNumber} onChange={(e) => setFormData({ ...formData, studentNumber: e.target.value })} />
                   <Input label="Date of Birth" type="date" value={formData.dateOfBirth} onChange={(e) => setFormData({ ...formData, dateOfBirth: e.target.value })} />
                   <Input label="Place of Birth" value={formData.placeOfBirth} onChange={(e) => setFormData({ ...formData, placeOfBirth: e.target.value })} />
                   <Select label="Gender" value={formData.gender} onChange={(e) => setFormData({ ...formData, gender: e.target.value })} options={[{ value: Gender.MALE, label: "Male" }, { value: Gender.FEMALE, label: "Female" }]} />

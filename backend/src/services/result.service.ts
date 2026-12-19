@@ -25,7 +25,7 @@ export interface ResultResponse {
     id: string;
     firstName: string;
     lastName: string;
-    studentNumber: string;
+    studentNumber: string | null;
   };
   subject?: {
     id: string;
@@ -45,7 +45,7 @@ export interface ResultResponse {
 }
 
 type ResultWithRelations = Result & {
-  student?: { id: string; firstName: string; lastName: string; studentNumber: string } | null;
+  student?: { id: string; firstName: string; lastName: string; studentNumber: string | null } | null;
   subject?: { id: string; name: string; code: string; coefficient: number } | null;
   sequence?: { id: string; name: string; number: number } | null;
   enrollment?: { id: string; classId: string } | null;

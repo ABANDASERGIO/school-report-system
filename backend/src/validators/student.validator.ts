@@ -12,6 +12,7 @@ const uuid = z.string().uuid('Invalid ID');
 export const createStudentSchema = z.object({
   firstName: z.string().min(1, 'First name is required').max(50),
   lastName: z.string().min(1, 'Last name is required').max(50),
+  studentNumber: z.string().trim().max(100, 'Student number must be 100 characters or fewer').optional().nullable(),
   dateOfBirth: isoDate.optional().or(z.literal('')),
   placeOfBirth: z.string().max(100).optional().or(z.literal('')),
   gender: genderSchema,
@@ -34,6 +35,7 @@ export const createStudentSchema = z.object({
 export const updateStudentSchema = z.object({
   firstName: z.string().min(1).max(50).optional(),
   lastName: z.string().min(1).max(50).optional(),
+  studentNumber: z.string().trim().max(100, 'Student number must be 100 characters or fewer').optional().nullable(),
   dateOfBirth: isoDate.optional().or(z.literal('')),
   placeOfBirth: z.string().max(100).optional().or(z.literal('')),
   gender: genderSchema.optional(),

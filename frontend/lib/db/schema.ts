@@ -68,7 +68,7 @@ export interface DBStudent {
   id: string;
   firstName: string;
   lastName: string;
-  studentNumber: string;
+  studentNumber?: string;
   gender: string;
   dateOfBirth?: string;
   placeOfBirth?: string;
