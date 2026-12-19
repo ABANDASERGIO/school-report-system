@@ -22,6 +22,7 @@ export default function EditStudentPage() {
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
+    studentNumber: "",
     dateOfBirth: "",
     placeOfBirth: "",
     gender: "",
@@ -39,6 +40,7 @@ export default function EditStudentPage() {
         setFormData({
           firstName: data.firstName,
           lastName: data.lastName,
+          studentNumber: data.studentNumber ?? "",
           dateOfBirth: data.dateOfBirth,
           placeOfBirth: (data as any).placeOfBirth || "",
           gender: data.gender,
@@ -68,8 +70,12 @@ export default function EditStudentPage() {
       await studentService.updateStudent(params.id as string, formData as any);
       showToast({ type: "success", title: "Student updated" });
       router.push(`/students/${params.id}`);
-    } catch {
-      showToast({ type: "error", title: "Failed to update student" });
+    } catch (error) {
+      showToast({
+        type: "error",
+        title: "Failed to update student",
+        message: error instanceof Error ? error.message : "Please try again.",
+      });
     } finally {
       setIsSaving(false);
     }
@@ -89,6 +95,7 @@ export default function EditStudentPage() {
               <Input label="First Name" value={formData.firstName} onChange={(e) => setFormData({ ...formData, firstName: e.target.value })} error={errors.firstName} />
               <Input label="Last Name" value={formData.lastName} onChange={(e) => setFormData({ ...formData, lastName: e.target.value })} error={errors.lastName} />
             </div>
+            <Input label="Student Number (optional)" placeholder="Enter a number or code" maxLength={100} value={formData.studentNumber} onChange={(e) => setFormData({ ...formData, studentNumber: e.target.value })} />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Input label="Date of Birth" type="date" value={formData.dateOfBirth} onChange={(e) => setFormData({ ...formData, dateOfBirth: e.target.value })} />
               <Input label="Place of Birth" value={formData.placeOfBirth} onChange={(e) => setFormData({ ...formData, placeOfBirth: e.target.value })} />

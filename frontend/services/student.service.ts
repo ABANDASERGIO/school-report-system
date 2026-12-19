@@ -55,6 +55,7 @@ export const studentService = {
       lastName: data.lastName,
       gender: data.gender,
     };
+    if (data.studentNumber?.trim()) payload.studentNumber = data.studentNumber.trim();
     if (data.dateOfBirth) payload.dateOfBirth = data.dateOfBirth;
     if (data.placeOfBirth) payload.placeOfBirth = data.placeOfBirth;
     if (data.address) payload.address = data.address;

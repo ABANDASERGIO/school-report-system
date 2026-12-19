@@ -106,7 +106,7 @@ model Student {
   phone         String?
   parentName    String?
   parentPhone   String?
-  studentNumber String   @unique
+  studentNumber String?  @unique
   photoUrl      String?
   photoPublicId String?
   createdAt     DateTime @default(now())

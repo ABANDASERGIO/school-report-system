@@ -7,7 +7,7 @@ import { putResult, getResultByCell, getResultsBySequence, getDirtyResults } fro
 import type { DBResult } from '@/lib/db/schema';
 
 export type ResultWithRelations = Result & {
-  student?: { id: string; firstName: string; lastName: string; studentNumber: string };
+  student?: { id: string; firstName: string; lastName: string; studentNumber: string | null };
   subject?: { id: string; name: string; code: string; coefficient: number };
   sequence?: { id: string; name: string; number: number };
   enrollment?: { id: string; classId: string };

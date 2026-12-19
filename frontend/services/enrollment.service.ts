@@ -7,7 +7,7 @@ export type EnrollmentWithRelations = Enrollment & {
     id: string;
     firstName: string;
     lastName: string;
-    studentNumber: string;
+    studentNumber: string | null;
   };
   class?: {
     id: string;

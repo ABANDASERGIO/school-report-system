@@ -31,7 +31,7 @@ export async function searchStudents(query: string): Promise<DBStudent[]> {
     (s) =>
       s.firstName.toLowerCase().includes(q) ||
       s.lastName.toLowerCase().includes(q) ||
-      s.studentNumber.toLowerCase().includes(q)
+      (s.studentNumber ?? '').toLowerCase().includes(q)
   );
 }
 

@@ -192,7 +192,7 @@ export default function ClassDetailPage() {
                     </div>
                     <div>
                       <p className="text-sm font-medium text-primary">{s.firstName} {s.lastName}</p>
-                      <p className="text-xs text-gray-400">{s.studentNumber}</p>
+                      <p className="text-xs text-gray-400">{s.studentNumber || "No student number"}</p>
                     </div>
                   </div>
                   <span className="text-xs text-gray-400">{i + 1}</span>

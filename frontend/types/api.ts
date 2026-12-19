@@ -41,6 +41,7 @@ export interface RegisterRequest {
 export interface CreateStudentRequest {
   firstName: string;
   lastName: string;
+  studentNumber?: string;
   dateOfBirth: string;
   placeOfBirth: string;
   gender: string;

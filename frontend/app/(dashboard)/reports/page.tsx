@@ -97,7 +97,7 @@ export default function ReportsPage() {
 
   const filteredStudents = studentSearch
     ? students.filter((s) =>
-        `${s.firstName} ${s.lastName} ${s.studentNumber}`.toLowerCase().includes(studentSearch.toLowerCase())
+        `${s.firstName} ${s.lastName} ${s.studentNumber ?? ""}`.toLowerCase().includes(studentSearch.toLowerCase())
       )
     : students;
 
@@ -214,7 +214,7 @@ export default function ReportsPage() {
                         </div>
                         <div className="flex-1 min-w-0">
                           <p className="text-sm font-medium text-primary">{s.firstName} {s.lastName}</p>
-                          <p className="text-xs text-gray-400">{s.studentNumber}</p>
+                          <p className="text-xs text-gray-400">{s.studentNumber || "No student number"}</p>
                         </div>
                         {selectedStudentId === s.id && <div className="w-2 h-2 rounded-full bg-accent" />}
                       </button>
@@ -229,7 +229,7 @@ export default function ReportsPage() {
                      </div>
                      <div>
                        <p className="text-sm font-semibold text-primary">{selectedStudent.firstName} {selectedStudent.lastName}</p>
-                       <p className="text-xs text-gray-500">{selectedStudent.studentNumber} | {selectedStudent.gender}</p>
+                       <p className="text-xs text-gray-500">{selectedStudent.studentNumber || "No student number"} | {selectedStudent.gender}</p>
                      </div>
                    </div>
                  </div>
@@ -277,7 +277,7 @@ export default function ReportsPage() {
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-semibold text-primary">{report.studentName}</p>
-                  <p className="text-xs text-gray-400 truncate">{report.studentNumber} | {report.studentClass}</p>
+                  <p className="text-xs text-gray-400 truncate">{report.studentNumber || "No student number"} | {report.studentClass}</p>
                 </div>
                 <div className="text-right shrink-0">
                   <p className="text-sm font-bold text-primary">{report.average}</p>

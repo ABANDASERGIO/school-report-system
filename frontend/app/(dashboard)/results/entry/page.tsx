@@ -318,7 +318,7 @@ export default function ResultEntryPage() {
                         </div>
                         <div className="min-w-0">
                           <p className="text-sm font-medium text-primary">{student.firstName} {student.lastName}</p>
-                          <p className="text-xs text-gray-400">{student.studentNumber}</p>
+                          <p className="text-xs text-gray-400">{student.studentNumber || "No student number"}</p>
                         </div>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">

@@ -166,7 +166,7 @@ export async function syncAllTeacherData(teacherId?: string): Promise<OnlineSync
     id: s.id,
     firstName: s.firstName,
     lastName: s.lastName,
-    studentNumber: s.studentNumber,
+    studentNumber: s.studentNumber ?? undefined,
     gender: s.gender,
     dateOfBirth: s.dateOfBirth,
     placeOfBirth: s.placeOfBirth,
@@ -186,7 +186,7 @@ export async function syncAllTeacherData(teacherId?: string): Promise<OnlineSync
     status: e.status,
     enrollmentDate: e.enrollmentDate,
     studentName: e.student ? `${e.student.firstName} ${e.student.lastName}` : undefined,
-    studentNumber: e.student?.studentNumber,
+    studentNumber: e.student?.studentNumber ?? undefined,
     syncedAt: new Date().toISOString(),
   })) as DBEnrollment[];
 
@@ -205,7 +205,7 @@ export async function syncAllTeacherData(teacherId?: string): Promise<OnlineSync
     pendingOpId: undefined,
     syncedAt: new Date().toISOString(),
     studentName: r.student ? `${r.student.firstName} ${r.student.lastName}` : undefined,
-    studentNumber: r.student?.studentNumber,
+    studentNumber: r.student?.studentNumber ?? undefined,
   })) as DBResult[];
 
   // 4. Persist all to IDB in one batch

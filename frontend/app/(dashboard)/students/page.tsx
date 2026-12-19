@@ -100,7 +100,7 @@ export default function StudentsPage() {
         (s) =>
           s.firstName.toLowerCase().includes(search.toLowerCase()) ||
           s.lastName.toLowerCase().includes(search.toLowerCase()) ||
-          s.studentNumber.toLowerCase().includes(search.toLowerCase())
+          (s.studentNumber ?? "").toLowerCase().includes(search.toLowerCase())
       )
     : students;
 
@@ -210,7 +210,7 @@ export default function StudentsPage() {
                     <h3 className="text-sm font-semibold text-primary">
                       {getFullName(student.firstName, student.lastName)}
                     </h3>
-                    <p className="text-xs text-gray-400">{student.studentNumber}</p>
+                    <p className="text-xs text-gray-400">{student.studentNumber || "No student number"}</p>
                   </div>
                   <div className="flex items-center gap-3 mt-1 text-xs text-gray-400">
                     <span className="flex items-center gap-1">

@@ -43,7 +43,7 @@ export interface Student {
   phone: string;
   parentName: string;
   parentPhone: string;
-  studentNumber: string;
+  studentNumber: string | null;
   photoUrl?: string;
   photoPublicId?: string;
   createdAt: string;
@@ -215,7 +215,7 @@ export interface ReportCardData {
   schoolLogo?: string;
   studentId: string;
   studentName: string;
-  studentNumber: string;
+  studentNumber: string | null;
   studentClass: string;
   studentGender: string;
   studentPhotoUrl?: string;
